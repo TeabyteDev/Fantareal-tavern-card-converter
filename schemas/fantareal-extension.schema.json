@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fantareal.local/schemas/fantareal-extension-v1.json",
+  "title": "Fantareal Extension Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "version",
+    "compatibility",
+    "entrypoints",
+    "permissions"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)+$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "description": { "type": "string", "maxLength": 500 },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "publisher": { "type": "string", "maxLength": 80 },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hostApi"],
+      "properties": {
+        "hostApi": { "type": "string" },
+        "python": { "type": "string" },
+        "platforms": {
+          "type": "array",
+          "items": { "enum": ["windows", "linux", "macos"] },
+          "uniqueItems": true
+        }
+      }
+    },
+    "entrypoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service"],
+      "properties": {
+        "page": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "path", "bridge"],
+          "properties": {
+            "type": { "const": "web" },
+            "path": { "type": "string", "pattern": "^(?![/\\\\])(?!.*\\.\\.).+$" },
+            "bridge": { "const": "fantareal.extension.v1" }
+          }
+        },
+        "service": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "module", "protocol", "lockfile"],
+          "properties": {
+            "type": { "const": "python" },
+            "module": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.]+$" },
+            "protocol": { "const": "jsonrpc-2.0-stdio" },
+            "lockfile": { "type": "string", "pattern": "^(?![/\\\\])(?!.*\\.\\.).+$" }
+          }
+        }
+      }
+    },
+    "contributes": { "type": "object" },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "files.user-selected.read",
+          "storage.workspace",
+          "artifacts.publish"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxCardBytes": { "type": "integer", "minimum": 1 },
+        "maxWorldbookBytes": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

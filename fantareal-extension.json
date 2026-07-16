@@ -1,0 +1,51 @@
+{
+  "$schema": "schemas/fantareal-extension.schema.json",
+  "schemaVersion": 1,
+  "id": "com.fantareal.tavern-card-converter",
+  "name": "酒馆卡转换器",
+  "description": "将 SillyTavern 角色卡和世界书转换为 Fantareal 可导入格式。",
+  "version": "0.1.0",
+  "publisher": "cOkieeman",
+  "compatibility": {
+    "hostApi": ">=1.0.0 <2.0.0",
+    "python": ">=3.11",
+    "platforms": ["windows", "linux", "macos"]
+  },
+  "entrypoints": {
+    "page": {
+      "type": "web",
+      "path": "web/index.html",
+      "bridge": "fantareal.extension.v1"
+    },
+    "service": {
+      "type": "python",
+      "module": "fantareal_tavern_card_converter.service",
+      "protocol": "jsonrpc-2.0-stdio",
+      "lockfile": "uv.lock"
+    }
+  },
+  "contributes": {
+    "pages": [
+      {
+        "id": "tavern-card-converter",
+        "title": "酒馆卡转换器",
+        "icon": "swap"
+      }
+    ],
+    "commands": [
+      {
+        "id": "tavern-card-converter.open",
+        "title": "打开酒馆卡转换器"
+      }
+    ]
+  },
+  "permissions": [
+    "files.user-selected.read",
+    "storage.workspace",
+    "artifacts.publish"
+  ],
+  "limits": {
+    "maxCardBytes": 20971520,
+    "maxWorldbookBytes": 5242880
+  }
+}

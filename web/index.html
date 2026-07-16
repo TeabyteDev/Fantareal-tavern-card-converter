@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>酒馆卡转换器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">FANTAREAL EXTENSION</p>
+          <h1>酒馆卡转换器</h1>
+          <p class="subtitle">把 SillyTavern 角色卡与世界书整理成 Fantareal 可导入的 artifact。</p>
+        </div>
+        <span id="host-status" class="status">检查宿主中</span>
+      </header>
+
+      <nav class="tabs" aria-label="转换类型">
+        <button class="tab active" data-mode="general" type="button">通用角色卡</button>
+        <button class="tab" data-mode="role" type="button">纯角色卡</button>
+        <button class="tab" data-mode="worldbook" type="button">世界书</button>
+      </nav>
+
+      <section class="workspace">
+        <article class="panel input-panel">
+          <p class="panel-label">01 · 选择输入</p>
+          <h2 id="input-title">选择 SillyTavern PNG</h2>
+          <p id="input-hint" class="muted">Host 只会把你明确选择的文件复制到插件临时目录。</p>
+          <button id="pick-button" class="pick-button" type="button">
+            <span class="pick-icon">＋</span>
+            <span>选择文件</span>
+          </button>
+          <div id="file-card" class="file-card" hidden>
+            <div>
+              <strong id="file-name"></strong>
+              <span id="file-size"></span>
+            </div>
+            <button id="convert-button" class="primary" type="button">开始转换</button>
+          </div>
+          <div id="error" class="message error" hidden></div>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="result-heading">
+            <div>
+              <p class="panel-label">02 · 检查输出</p>
+              <h2>转换结果</h2>
+            </div>
+            <span id="result-count" class="result-count">0 artifacts</span>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <span>◇</span>
+            <p>选择文件后，转换摘要和可导入 artifact 会显示在这里。</p>
+          </div>
+          <div id="preview" class="preview" hidden>
+            <img id="preview-image" alt="角色卡预览" />
+          </div>
+          <div id="warning" class="message warning" hidden></div>
+          <div id="summary" class="summary" hidden></div>
+          <div id="artifacts" class="artifacts"></div>
+        </article>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
