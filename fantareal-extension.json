@@ -5,7 +5,7 @@
   "name": "酒馆卡转换器",
   "description": "将 SillyTavern 角色卡和世界书转换为 Fantareal 可导入格式。",
   "version": "0.1.0",
-  "publisher": "cOkieeman",
+  "publisher": "TeabyteDev",
   "compatibility": {
     "hostApi": ">=1.0.0 <2.0.0",
     "python": ">=3.11",

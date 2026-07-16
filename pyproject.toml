@@ -3,7 +3,7 @@ name = "fantareal-tavern-card-converter"
 version = "0.1.0"
 description = "Fantareal extension for converting SillyTavern character cards and lorebooks"
 readme = "README.md"
-authors = [{ name = "cOkieeman" }]
+authors = [{ name = "TeabyteDev" }]
 requires-python = ">=3.11"
 dependencies = [
     "pillow>=12.3.0",
