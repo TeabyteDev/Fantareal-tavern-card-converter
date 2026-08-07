@@ -17,6 +17,17 @@ def test_manifest_matches_repository_schema_and_entrypoints_exist() -> None:
     Draft202012Validator(schema).validate(manifest)
     assert (ROOT / manifest["entrypoints"]["page"]["path"]).is_file()
     assert (ROOT / manifest["entrypoints"]["service"]["lockfile"]).is_file()
+    assert manifest["version"] == "0.1.1"
+    assert manifest["contributes"]["artifacts"] == [
+        {
+            "kind": "fantareal.role-card",
+            "mediaTypes": ["application/json"],
+        },
+        {
+            "kind": "fantareal.worldbook",
+            "mediaTypes": ["application/json"],
+        },
+    ]
     assert manifest["permissions"] == [
         "files.user-selected.read",
         "storage.workspace",
