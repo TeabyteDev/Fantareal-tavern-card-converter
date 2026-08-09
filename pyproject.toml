@@ -1,6 +1,6 @@
 [project]
 name = "fantareal-tavern-card-converter"
-version = "0.1.0"
+version = "0.1.1"
 description = "Fantareal extension for converting SillyTavern character cards and lorebooks"
 readme = "README.md"
 authors = [{ name = "TeabyteDev" }]
